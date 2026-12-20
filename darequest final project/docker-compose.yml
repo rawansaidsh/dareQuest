@@ -1,0 +1,18 @@
+services:
+  server:
+    build: ./server
+    container_name: darequest-server
+    restart: unless-stopped
+    env_file:
+      - ./server/.env
+    ports:
+      - "5500:5500"
+
+  client:
+    build: ./client
+    container_name: darequest-client
+    restart: unless-stopped
+    depends_on:
+      - server
+    ports:
+      - "4000:80"

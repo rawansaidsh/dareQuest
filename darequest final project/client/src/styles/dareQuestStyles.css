@@ -1,0 +1,1791 @@
+/* =====================================================
+   DareQuest styles - colours and sizes taken from the Figma prototype
+   ===================================================== */
+
+:root {
+  --dq-primary: #6552e5;
+  --dq-primary-dark: #5241cf;
+  --dq-primary-soft: #efedfd;
+  --dq-text: #1d1c24;
+  --dq-muted: #676474;
+  --dq-border: #e5e4ea;
+  --dq-bg: #f7f7f9;
+  --dq-green: #2f7a4f;
+  --dq-green-soft: #e3f4ea;
+  --dq-red: #b3412f;
+}
+
+body {
+  font-family: "DM Sans", system-ui, sans-serif;
+  background: var(--dq-bg);
+  color: var(--dq-text);
+  font-size: 15px;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* ---------- Header / navigation bar ---------- */
+
+.dq-header {
+  background: #fff;
+  border-bottom: 1px solid var(--dq-border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.dq-header-inner {
+  height: 68px;
+  padding: 0 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.dq-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--dq-text);
+}
+
+.dq-logo:hover {
+  color: var(--dq-text);
+}
+
+.dq-logo-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--dq-primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dq-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.dq-nav a {
+  color: var(--dq-muted);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.dq-nav a:hover,
+.dq-nav a.active {
+  color: var(--dq-primary);
+}
+
+.dq-user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--dq-text);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.dq-avatar {
+  border-radius: 50%;
+  background: #e3f4ec;
+  color: #2f6b4f;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dq-avatar-sm {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+
+.dq-avatar-lg {
+  width: 64px;
+  height: 64px;
+  font-size: 18px;
+}
+
+.dq-admin-badge {
+  background: var(--dq-primary-soft);
+  color: var(--dq-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+
+/* ---------- Buttons ---------- */
+
+.dq-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 9px 16px;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+
+.dq-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.dq-btn-lg {
+  padding: 12px 22px;
+  font-size: 15px;
+}
+
+.dq-btn-sm {
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+.dq-btn-primary {
+  background: var(--dq-primary);
+  color: #fff;
+}
+
+.dq-btn-primary:hover:not(:disabled) {
+  background: var(--dq-primary-dark);
+  color: #fff;
+}
+
+.dq-btn-outline {
+  background: #fff;
+  border-color: var(--dq-border);
+  color: var(--dq-text);
+}
+
+.dq-btn-outline:hover {
+  border-color: #c9c7d3;
+  color: var(--dq-text);
+}
+
+.dq-btn-grey {
+  background: #f1f1f4;
+  color: var(--dq-text);
+}
+
+.dq-btn-soft {
+  background: var(--dq-primary-soft);
+  color: var(--dq-primary);
+}
+
+.dq-btn-joined {
+  background: var(--dq-green-soft);
+  color: var(--dq-green);
+  cursor: default;
+}
+
+.dq-btn-done {
+  background: var(--dq-primary);
+  color: #fff;
+  cursor: default;
+}
+
+.dq-btn-red {
+  background: #fff;
+  border-color: #f0d4cf;
+  color: var(--dq-red);
+}
+
+.dq-btn-green {
+  background: #fff;
+  border-color: #cfe9d9;
+  color: var(--dq-green);
+}
+
+.dq-btn-danger {
+  background: #fff;
+  border-color: #f0d4cf;
+  color: var(--dq-red);
+}
+
+.dq-btn-light {
+  background: #e4dbff;
+  color: var(--dq-text);
+  padding: 13px 22px;
+}
+
+.dq-btn-dark {
+  background: #1c1534;
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #fff;
+  padding: 13px 22px;
+}
+
+.dq-btn-dark:hover {
+  color: #fff;
+}
+
+.dq-link,
+.dq-link-small {
+  color: var(--dq-primary);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dq-link-small {
+  font-size: 13px;
+}
+
+.dq-link:hover,
+.dq-link-small:hover {
+  color: var(--dq-primary-dark);
+}
+
+.dq-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--dq-border);
+  background: #fff;
+  color: var(--dq-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Text ---------- */
+
+.dq-page-title {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
+}
+
+.dq-title-xl {
+  font-size: 36px;
+}
+
+.dq-section-title {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-size: 30px;
+  margin-bottom: 4px;
+}
+
+.dq-title-md {
+  font-size: 24px;
+}
+
+.dq-title-sm {
+  font-size: 21px;
+}
+
+.dq-muted {
+  color: var(--dq-muted);
+  margin-bottom: 0;
+}
+
+.dq-text-lg {
+  font-size: 16px;
+}
+
+.dq-eyebrow {
+  color: var(--dq-primary);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.dq-cat {
+  color: var(--dq-primary);
+  font-size: 12px;
+  font-weight: 700;
+  margin: 18px 0 4px;
+}
+
+.dq-points {
+  color: var(--dq-primary);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.dq-pill {
+  background: var(--dq-primary-soft);
+  color: var(--dq-primary);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.dq-count {
+  background: var(--dq-primary-soft);
+  color: var(--dq-primary);
+  font-weight: 700;
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+/* ---------- Page layouts ---------- */
+
+.dq-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 20px 40px;
+}
+
+.dq-page-admin {
+  max-width: 860px;
+  padding-top: 24px;
+}
+
+.dq-page-wide {
+  max-width: 980px;
+}
+
+.dq-auth {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 56px 20px 40px;
+}
+
+.dq-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.dq-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.dq-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Cards ---------- */
+
+.dq-card {
+  background: #fff;
+  border: 1px solid var(--dq-border);
+  border-radius: 16px;
+}
+
+.dq-form-card {
+  margin-top: 32px;
+  padding: 28px 24px;
+}
+
+.dq-divider {
+  margin: 28px 0 22px;
+  border-color: var(--dq-border);
+  opacity: 1;
+}
+
+.dq-stat {
+  background: #fff;
+  border: 1px solid var(--dq-border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.dq-stat-sm {
+  padding: 16px 18px;
+}
+
+.dq-stat-icon {
+  color: var(--dq-primary);
+  flex-shrink: 0;
+}
+
+.dq-stat strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.dq-stat span {
+  color: var(--dq-muted);
+  font-size: 13px;
+}
+
+.dq-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--dq-primary-soft);
+  color: var(--dq-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dq-icon-box-sm {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.dq-icon-box-lg {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+}
+
+/* ---------- Forms ---------- */
+
+.dq-label {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  color: #3b3a44;
+  margin: 18px 0 8px;
+}
+
+.dq-label-dark {
+  color: var(--dq-text);
+  font-size: 15px;
+}
+
+.dq-input-wrap {
+  position: relative;
+}
+
+.dq-input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8d8a99;
+  pointer-events: none;
+}
+
+.dq-input {
+  width: 100%;
+  height: 46px;
+  border: 1px solid #dddce3;
+  border-radius: 10px;
+  padding: 0 14px 0 44px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dq-text);
+  background: #fff;
+  font-family: inherit;
+}
+
+.dq-input::placeholder {
+  color: #9b98a6;
+}
+
+.dq-input:focus {
+  outline: none;
+  border-color: var(--dq-primary);
+  box-shadow: 0 0 0 3px rgba(101, 82, 229, 0.15);
+}
+
+.dq-input-lg {
+  height: 52px;
+}
+
+.dq-input-plain {
+  padding-left: 14px;
+  height: 50px;
+}
+
+textarea.dq-input {
+  height: auto;
+  padding-top: 12px;
+}
+
+.dq-input.form-select {
+  padding-left: 14px;
+}
+
+.dq-eye {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  color: var(--dq-text);
+}
+
+.dq-error {
+  color: var(--dq-red);
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+
+.dq-help {
+  color: var(--dq-muted);
+  margin: 10px 0 0;
+}
+
+.dq-radio-row {
+  display: flex;
+  gap: 24px;
+  height: 46px;
+  align-items: center;
+}
+
+.dq-radio,
+.dq-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.dq-radio input,
+.dq-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--dq-primary);
+}
+
+.dq-search {
+  position: relative;
+  width: 260px;
+}
+
+.dq-search .dq-input {
+  font-weight: 500;
+}
+
+.dq-alert {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.dq-alert-error {
+  background: #fdf0ee;
+  color: var(--dq-red);
+}
+
+.dq-alert-success {
+  background: var(--dq-green-soft);
+  color: var(--dq-green);
+}
+
+.dq-alert-info {
+  background: var(--dq-primary-soft);
+  color: var(--dq-primary-dark);
+}
+
+/* ---------- Landing page ---------- */
+
+.dq-landing {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+.dq-hero {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center right;
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+}
+
+.dq-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(25, 15, 52, 0.97) 0%, rgba(25, 15, 52, 0.85) 38%, rgba(25, 15, 52, 0.25) 100%);
+}
+
+.dq-hero-content {
+  position: relative;
+  padding: 56px 60px;
+  max-width: 600px;
+}
+
+.dq-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  border: 1px solid rgba(201, 187, 255, 0.5);
+  background: rgba(101, 82, 229, 0.25);
+  padding: 8px 16px;
+  border-radius: 30px;
+}
+
+.dq-hero-title {
+  color: #fff;
+  font-size: 66px;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1.08;
+  margin: 28px 0 24px;
+}
+
+.dq-hero-title span {
+  color: #d9ccff;
+}
+
+.dq-hero-text {
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 400px;
+}
+
+.dq-hero-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.dq-hero-place {
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  background: rgba(20, 14, 40, 0.8);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dq-section {
+  padding: 56px 0 36px;
+}
+
+.dq-section-head .dq-link {
+  margin-bottom: 14px;
+}
+
+.dq-section .dq-grid-3 {
+  margin-top: 28px;
+}
+
+.dq-feature-card {
+  background: #fff;
+  border: 1px solid var(--dq-border);
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.dq-feature-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dq-feature-cat {
+  color: #55525f;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.dq-feature-card h3 {
+  font-size: 21px;
+  font-weight: 700;
+  margin: 26px 0 16px;
+}
+
+.dq-feature-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dq-cat-creative {
+  background: #fdf0dc;
+  color: #8a5a1c;
+}
+
+.dq-cat-explore {
+  background: #ece9fd;
+  color: var(--dq-primary);
+}
+
+.dq-cat-fitness {
+  background: #e0f3ea;
+  color: #2e6b4e;
+}
+
+.dq-how {
+  background: #f0ecfd;
+  border: 1px solid #e4defa;
+  border-radius: 22px;
+  padding: 36px 32px;
+}
+
+.dq-how .dq-grid-3 {
+  margin-top: 24px;
+  gap: 28px;
+}
+
+.dq-how-step {
+  display: flex;
+  gap: 14px;
+}
+
+.dq-how-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--dq-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dq-how-step h4 {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.dq-how-step p {
+  color: #5c5968;
+  margin: 0;
+  line-height: 1.55;
+}
+
+.dq-footer {
+  text-align: center;
+  color: var(--dq-muted);
+  font-size: 13px;
+  padding: 24px 0 32px;
+}
+
+.dq-footer a {
+  color: var(--dq-primary);
+  font-weight: 600;
+}
+
+/* ---------- Reset password ---------- */
+
+.dq-reset-bg {
+  min-height: calc(100vh - 68px);
+  background: radial-gradient(circle at 50% 0%, #e9e4fb 0%, #f5f3fd 45%, #f8f7fd 100%);
+  padding: 56px 20px;
+}
+
+.dq-reset-card {
+  max-width: 400px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 28px;
+  padding: 32px 30px;
+  box-shadow: 0 20px 50px rgba(101, 82, 229, 0.08);
+}
+
+.dq-note {
+  background: #f1eefd;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-top: 16px;
+  color: #514e5d;
+  line-height: 1.5;
+}
+
+/* ---------- Quests page ---------- */
+
+.dq-filters {
+  display: flex;
+  gap: 10px;
+  margin: 22px 0 18px;
+}
+
+.dq-chip {
+  border: 1px solid var(--dq-border);
+  background: #fff;
+  border-radius: 10px;
+  padding: 8px 18px;
+  font-weight: 700;
+  font-size: 14px;
+  color: #55525f;
+}
+
+.dq-chip.active {
+  background: var(--dq-primary);
+  border-color: var(--dq-primary);
+  color: #fff;
+}
+
+.dq-quest-card {
+  background: #fff;
+  border: 1px solid var(--dq-border);
+  border-radius: 14px;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.dq-quest-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.dq-quest-place {
+  display: flex;
+  gap: 6px;
+  color: var(--dq-muted);
+  font-size: 13px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--dq-border);
+  flex-grow: 1;
+}
+
+.dq-quest-place svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.dq-quest-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+}
+
+.dq-quest-footer .dq-points {
+  font-size: 13px;
+  margin-right: auto;
+}
+
+.dq-quest-footer .dq-btn {
+  padding: 8px 10px;
+  font-size: 12px;
+  white-space: normal;
+  text-align: center;
+}
+
+/* ---------- Quest details pop-up ---------- */
+
+.modal-dialog.dq-modal-dialog {
+  max-width: 560px;
+}
+
+.dq-modal {
+  border: none;
+  border-radius: 20px;
+  padding: 26px;
+}
+
+.dq-modal-top {
+  display: flex;
+  justify-content: space-between;
+}
+
+.dq-modal-title {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.dq-checkpoint {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--dq-primary-soft);
+  border: 1px solid #ddd7fb;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 22px 0 10px;
+}
+
+.dq-checkpoint small {
+  display: block;
+  color: var(--dq-muted);
+  font-size: 12px;
+}
+
+.dq-checkpoint strong {
+  display: block;
+  font-size: 14px;
+}
+
+.dq-checkpoint-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--dq-primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dq-round {
+  border-radius: 50%;
+}
+
+.dq-box {
+  display: flex;
+  gap: 12px;
+  border: 1px solid var(--dq-border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+
+.dq-box-icon {
+  color: var(--dq-primary);
+  flex-shrink: 0;
+}
+
+.dq-box strong {
+  font-size: 14px;
+}
+
+.dq-box p {
+  margin: 4px 0 0;
+  color: #514e5d;
+  font-size: 13px;
+}
+
+.dq-step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid var(--dq-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+
+.dq-step.disabled {
+  opacity: 0.45;
+}
+
+.dq-step strong {
+  display: block;
+  font-size: 14px;
+}
+
+.dq-step small {
+  color: var(--dq-muted);
+  font-size: 12px;
+}
+
+.dq-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--dq-primary-soft);
+  color: var(--dq-primary);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dq-step-num.done {
+  background: var(--dq-green-soft);
+  color: var(--dq-green);
+}
+
+.dq-file-label {
+  cursor: pointer;
+}
+
+.dq-step.disabled .dq-file-label {
+  cursor: not-allowed;
+}
+
+/* ---------- Quest location page ---------- */
+
+.dq-location {
+  display: grid;
+  grid-template-columns: 1fr 250px;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.dq-map {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #e8e6ec;
+  min-height: 460px;
+}
+
+.dq-map iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  border: none;
+}
+
+.dq-map-card {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.dq-map-card strong {
+  display: block;
+  font-size: 14px;
+}
+
+.dq-map-card small {
+  color: var(--dq-muted);
+  font-size: 11px;
+}
+
+.dq-location-side {
+  padding: 20px;
+}
+
+.dq-location-side h3 {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.dq-green-note {
+  display: flex;
+  gap: 10px;
+  background: #e8f5ee;
+  color: var(--dq-green);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 12px;
+  margin-top: 14px;
+}
+
+.dq-green-note svg {
+  flex-shrink: 0;
+}
+
+/* ---------- Profile & progress ---------- */
+
+.dq-profile-head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 22px;
+}
+
+.dq-profile-head h1 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.dq-details {
+  padding: 24px 22px;
+}
+
+.dq-detail-row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--dq-border);
+  padding: 14px 0;
+}
+
+.dq-detail-row span {
+  color: var(--dq-muted);
+}
+
+.dq-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--dq-border);
+}
+
+.dq-row:last-child {
+  border-bottom: none;
+}
+
+.dq-row strong {
+  display: block;
+  font-size: 15px;
+}
+
+.dq-row small {
+  color: var(--dq-muted);
+  font-size: 13px;
+}
+
+.dq-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.dq-badge-green {
+  background: var(--dq-green-soft);
+  color: var(--dq-green);
+}
+
+.dq-badge-purple {
+  background: var(--dq-primary-soft);
+  color: var(--dq-primary);
+}
+
+.dq-badge-red {
+  background: #fdf0ee;
+  color: var(--dq-red);
+}
+
+.dq-badge-grey {
+  background: #f1f1f4;
+  color: #55525f;
+}
+
+.dq-bar {
+  flex-grow: 1;
+  height: 8px;
+  background: #ebeaf0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.dq-bar div {
+  height: 100%;
+  background: var(--dq-primary);
+  border-radius: 8px;
+}
+
+.dq-list {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  line-height: 1.9;
+}
+
+/* ---------- Admin ---------- */
+
+.dq-tabs {
+  background: #fff;
+  border: 1px solid var(--dq-border);
+  border-radius: 12px;
+  padding: 8px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.dq-tabs a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #55525f;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 9px 14px;
+  border-radius: 8px;
+}
+
+.dq-tabs a.active,
+.dq-tabs a:hover {
+  background: var(--dq-primary-soft);
+  color: var(--dq-primary);
+}
+
+.dq-quest-form {
+  padding: 24px 22px;
+}
+
+.dq-admin-card {
+  padding: 24px 22px;
+  margin-top: 18px;
+  scroll-margin-top: 90px;
+}
+
+.dq-admin-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.dq-user-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.dq-user-row strong {
+  font-size: 14px;
+}
+
+.dq-user-row small {
+  color: var(--dq-muted);
+  font-size: 12px;
+}
+
+.dq-report-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  font-size: 12px;
+}
+
+.dq-report-row span {
+  width: 80px;
+  color: #514e5d;
+}
+
+.dq-report-row strong {
+  width: 30px;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 800px) {
+  .dq-header-inner {
+    padding: 0 18px;
+  }
+
+  .dq-nav {
+    gap: 14px;
+  }
+
+  .dq-grid-3,
+  .dq-grid-2,
+  .dq-admin-bottom,
+  .dq-location {
+    grid-template-columns: 1fr;
+  }
+
+  .dq-hero-title {
+    font-size: 44px;
+  }
+
+  .dq-hero-content {
+    padding: 36px 28px;
+  }
+
+  .dq-search {
+    width: 100%;
+  }
+
+  .dq-row {
+    flex-wrap: wrap;
+  }
+}
+
+/* ---------- Location dropdown with clickable pin (Register) ---------- */
+
+.dq-loc-btn {
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--dq-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.dq-loc-btn:hover {
+  background: var(--dq-primary-soft);
+}
+
+.dq-input.dq-select-icon {
+  padding-left: 44px;
+}
+
+/* =====================================================
+   ADMIN AREA (from the Admin screens PDF)
+   ===================================================== */
+
+/* Landing page: Admin link, and stop the sticky header covering the sections */
+.dq-nav a.dq-nav-admin {
+  color: var(--dq-primary);
+}
+
+#featured,
+#how {
+  scroll-margin-top: 90px;
+}
+
+.dq-admin-pill {
+  background: var(--dq-primary-soft);
+  color: var(--dq-primary);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.dq-admin-access {
+  color: #55525f;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dq-admin-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.dq-admin-nav a {
+  color: #3b3a44;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 8px;
+}
+
+.dq-admin-nav a:hover,
+.dq-admin-nav a.active {
+  background: var(--dq-primary-soft);
+  color: var(--dq-primary);
+}
+
+.dq-auth-sm {
+  max-width: 460px;
+}
+
+.dq-btn-xs {
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+.dq-btn-light-red {
+  background: #fdecee;
+  color: #c0263d;
+}
+
+.dq-btn-light-red:hover {
+  background: #fbdde1;
+  color: #c0263d;
+}
+
+/* Admin page width */
+.dq-admin-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 44px 20px 40px;
+}
+
+.dq-admin-form-page {
+  max-width: 760px;
+}
+
+/* Stat cards */
+.dq-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.dq-admin-stat {
+  background: #fff;
+  border: 1px solid var(--dq-border);
+  border-radius: 12px;
+  padding: 16px 16px 14px;
+}
+
+.dq-admin-stat span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3b3a44;
+}
+
+.dq-admin-stat svg {
+  color: var(--dq-primary);
+}
+
+.dq-admin-stat strong {
+  display: block;
+  font-size: 26px;
+  font-weight: 800;
+  margin-top: 12px;
+}
+
+/* Dashboard shortcut rows */
+.dq-admin-links {
+  padding: 6px 18px;
+}
+
+.dq-admin-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--dq-border);
+}
+
+.dq-admin-link-row:last-child {
+  border-bottom: none;
+}
+
+.dq-admin-link-row strong {
+  display: block;
+  font-size: 14px;
+}
+
+.dq-admin-link-row small {
+  color: var(--dq-muted);
+  font-size: 12px;
+}
+
+/* Success banner on Manage quests */
+.dq-admin-banner {
+  background: var(--dq-primary-soft);
+  color: var(--dq-primary);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+.dq-admin-banner-error {
+  background: #fdecee;
+  color: #c0263d;
+}
+
+/* Tables */
+.dq-table-card {
+  overflow: hidden;
+}
+
+.dq-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.dq-table th {
+  background: #fafafc;
+  color: #55525f;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--dq-border);
+}
+
+.dq-table td {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--dq-border);
+  vertical-align: middle;
+}
+
+.dq-table tr:last-child td {
+  border-bottom: none;
+}
+
+.dq-table-muted {
+  color: #55525f;
+}
+
+/* Status badges */
+.dq-status {
+  display: inline-block;
+  border: none;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+
+.dq-status-approved,
+.dq-status-active {
+  background: var(--dq-green-soft);
+  color: var(--dq-green);
+}
+
+.dq-status-pending {
+  background: #fdf1dc;
+  color: #9a6514;
+}
+
+.dq-status-rejected {
+  background: #fdecee;
+  color: #c0263d;
+}
+
+.dq-status-inactive {
+  background: #f1f1f4;
+  color: #55525f;
+}
+
+button.dq-status {
+  cursor: pointer;
+}
+
+/* Create / edit quest form */
+.dq-admin-form {
+  padding: 22px 22px 20px;
+}
+
+.dq-admin-label {
+  display: block;
+  font-weight: 700;
+  font-size: 13px;
+  margin: 14px 0 6px;
+}
+
+.dq-admin-input {
+  width: 100%;
+  border: 1px solid #dddce3;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--dq-text);
+  background: #fff;
+}
+
+.dq-admin-input:focus {
+  outline: none;
+  border-color: var(--dq-primary);
+  box-shadow: 0 0 0 3px rgba(101, 82, 229, 0.15);
+}
+
+.dq-loc-fill {
+  height: 41px;
+}
+
+/* Confirm deletion pop-up */
+.modal-dialog.dq-confirm-dialog {
+  max-width: 420px;
+}
+
+.dq-confirm {
+  display: flex;
+  flex-direction: column;
+  border: none;
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.dq-confirm-tag {
+  align-self: flex-start;
+  background: #fdecee;
+  color: #c0263d;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.dq-confirm h2 {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 14px 0 10px;
+}
+
+.dq-confirm strong {
+  font-size: 14px;
+}
+
+.dq-confirm p {
+  color: #55525f;
+  font-size: 13px;
+  margin: 6px 0 18px;
+}
+
+/* View submission */
+.dq-view-grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.dq-proof-card,
+.dq-details-card {
+  padding: 18px;
+}
+
+.dq-proof-card h3,
+.dq-details-card h3,
+.dq-report-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.dq-proof-img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 14px 0 10px;
+}
+
+.dq-proof-empty {
+  height: 200px;
+  margin: 14px 0 10px;
+  border-radius: 10px;
+  background: #f1f1f4;
+  color: var(--dq-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dq-proof-card small {
+  color: #55525f;
+  font-size: 12px;
+}
+
+.dq-details-card small {
+  display: block;
+  color: #55525f;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 16px;
+}
+
+.dq-details-card strong {
+  display: block;
+  font-size: 14px;
+}
+
+.dq-details-card hr {
+  margin: 16px 0 12px;
+  border-color: var(--dq-border);
+  opacity: 1;
+}
+
+.dq-verified,
+.dq-not-verified {
+  font-weight: 700;
+  font-size: 13px;
+  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dq-verified {
+  color: var(--dq-green);
+}
+
+.dq-not-verified {
+  color: #c0263d;
+}
+
+.dq-verified-text {
+  color: #55525f;
+  font-size: 12px;
+  margin: 0;
+}
+
+.dq-view-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.dq-review-done {
+  background: var(--dq-primary-soft);
+  color: var(--dq-primary);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+/* Reports */
+.dq-report-card {
+  padding: 18px;
+}
+
+.dq-report-card .dq-muted {
+  font-size: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--dq-border);
+}
+
+.dq-report-tile {
+  background: #fafafc;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.dq-report-tile strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 800;
+  margin-top: 10px;
+}
+
+@media (max-width: 800px) {
+  .dq-grid-4,
+  .dq-view-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dq-admin-nav {
+    display: none;
+  }
+
+  .dq-table-card {
+    overflow-x: auto;
+  }
+}
