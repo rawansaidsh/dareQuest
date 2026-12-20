@@ -1,0 +1,28 @@
+# Installed packages (made again with "npm install")
+node_modules/
+
+# Secrets: MongoDB connection string, passwords
+.env
+.env.*
+!.env.example
+
+# Build output (made again with "npm run build")
+dist/
+dist-ssr/
+build/
+coverage/
+
+# Logs
+*.log
+logs/
+
+# Mac and editor files
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Private files (the report has our signatures)
+*.docx
+*.pdf
+*.zip
