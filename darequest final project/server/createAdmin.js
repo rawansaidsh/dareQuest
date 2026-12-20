@@ -3,27 +3,40 @@ import dotenv from "dotenv/config"
 import bcrypt from "bcrypt"
 import userModel from "./models/user.js"
 
-try {
-    await mongoose.connect(process.env.DB_URI)
+const createAdmin = async () => {
+    try {
+        if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD) {
+            console.log("Add ADMIN_EMAIL and ADMIN_PASSWORD to the .env file first !")
+            return
+        }
+        if (process.env.ADMIN_PASSWORD.length < 8) {
+            console.log("ADMIN_PASSWORD must be at least 8 characters !")
+            return
+        }
 
-    const myResult = await userModel.findOne({ email: "admin@darequest.com" })
-    if (myResult) {
-        console.log("Admin already exists !")
-    } else {
-        const encryptedPassword = await bcrypt.hash("admin12345", 10)
-        await userModel.create({
-            fullName: "DareQuest Admin",
-            email: "admin@darequest.com",
-            password: encryptedPassword,
-            location: "Muscat, Oman",
-            agreeTerms: true,
-            isAdmin: true
-        })
-        console.log("Admin created !")
+        await mongoose.connect(process.env.DB_URI)
+
+        const myResult = await userModel.findOne({ email: process.env.ADMIN_EMAIL })
+        if (myResult) {
+            console.log("This admin email already exists !")
+        } else {
+            const hashedPassword = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10)
+            const newAdmin = new userModel({
+                fullName: process.env.ADMIN_NAME || "DareQuest Admin",
+                email: process.env.ADMIN_EMAIL,
+                password: hashedPassword,
+                agreeTerms: true,
+                isAdmin: true,
+                isActive: true
+            })
+            await newAdmin.save()
+            console.log("Admin account created !")
+        }
+    } catch (err) {
+        console.log(err)
+    } finally {
+        await mongoose.disconnect()
     }
 }
-catch (err) {
-    console.log(err)
-}
 
-await mongoose.disconnect()
+createAdmin()
