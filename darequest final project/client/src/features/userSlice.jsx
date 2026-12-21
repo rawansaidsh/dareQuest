@@ -3,7 +3,7 @@ import axios from "axios";
 
 export const registerThunk = createAsyncThunk("userSlice/registerThunk", async (userData, { rejectWithValue }) => {
     try {
-        const myResult = await axios.post("http://localhost:5500/addUser", userData);
+        const myResult = await axios.post("https://darequest-server.onrender.com/addUser", userData);
         return (myResult.data)
     }
     catch (error) {
@@ -13,7 +13,7 @@ export const registerThunk = createAsyncThunk("userSlice/registerThunk", async (
 
 export const loginThunk = createAsyncThunk("userSlice/loginThunk", async (userData, { rejectWithValue }) => {
     try {
-        const myResult = await axios.post("http://localhost:5500/userLogin", userData);
+        const myResult = await axios.post("https://darequest-server.onrender.com/userLogin", userData);
         return (myResult.data)
     }
     catch (error) {
@@ -23,7 +23,7 @@ export const loginThunk = createAsyncThunk("userSlice/loginThunk", async (userDa
 
 export const checkEmailThunk = createAsyncThunk("userSlice/checkEmailThunk", async (email, { rejectWithValue }) => {
     try {
-        const myResult = await axios.get("http://localhost:5500/checkEmail/" + email);
+        const myResult = await axios.get("https://darequest-server.onrender.com/checkEmail/" + email);
         return (myResult.data)
     }
     catch (error) {
@@ -33,7 +33,7 @@ export const checkEmailThunk = createAsyncThunk("userSlice/checkEmailThunk", asy
 
 export const resetPasswordThunk = createAsyncThunk("userSlice/resetPasswordThunk", async ({ email, passwordData }, { rejectWithValue }) => {
     try {
-        const myResult = await axios.put("http://localhost:5500/resetPassword/" + email, passwordData);
+        const myResult = await axios.put("https://darequest-server.onrender.com/resetPassword/" + email, passwordData);
         return (myResult.data)
     }
     catch (error) {
@@ -43,7 +43,7 @@ export const resetPasswordThunk = createAsyncThunk("userSlice/resetPasswordThunk
 
 export const getUserThunk = createAsyncThunk("userSlice/getUserThunk", async (userId, { rejectWithValue }) => {
     try {
-        const myResult = await axios.get("http://localhost:5500/getUser/" + userId);
+        const myResult = await axios.get("https://darequest-server.onrender.com/getUser/" + userId);
         return (myResult.data)
     }
     catch (error) {
@@ -53,7 +53,7 @@ export const getUserThunk = createAsyncThunk("userSlice/getUserThunk", async (us
 
 export const updateUserThunk = createAsyncThunk("userSlice/updateUserThunk", async ({ userId, userData }, { rejectWithValue }) => {
     try {
-        const myResult = await axios.put("http://localhost:5500/updateUser/" + userId, userData);
+        const myResult = await axios.put("https://darequest-server.onrender.com/updateUser/" + userId, userData);
         return (myResult.data)
     }
     catch (error) {
