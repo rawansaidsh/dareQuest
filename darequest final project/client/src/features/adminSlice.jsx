@@ -3,7 +3,7 @@ import axios from "axios"
 
 export const adminLoginThunk = createAsyncThunk("adminSlice/adminLoginThunk", async (adminData, { rejectWithValue }) => {
     try {
-        const myResult = await axios.post("http://localhost:5500/adminLogin", adminData)
+        const myResult = await axios.post("https://darequest-server.onrender.com/adminLogin", adminData)
         return (myResult.data)
     }
     catch (error) {
@@ -13,7 +13,7 @@ export const adminLoginThunk = createAsyncThunk("adminSlice/adminLoginThunk", as
 
 export const getStatsThunk = createAsyncThunk("adminSlice/getStatsThunk", async (_, { rejectWithValue }) => {
     try {
-        const myResult = await axios.get("http://localhost:5500/stats")
+        const myResult = await axios.get("https://darequest-server.onrender.com/stats")
         return (myResult.data)
     }
     catch (error) {
@@ -23,7 +23,7 @@ export const getStatsThunk = createAsyncThunk("adminSlice/getStatsThunk", async 
 
 export const getUsersThunk = createAsyncThunk("adminSlice/getUsersThunk", async (_, { rejectWithValue }) => {
     try {
-        const myResult = await axios.get("http://localhost:5500/allUsers")
+        const myResult = await axios.get("https://darequest-server.onrender.com/allUsers")
         return (myResult.data)
     }
     catch (error) {
@@ -33,7 +33,7 @@ export const getUsersThunk = createAsyncThunk("adminSlice/getUsersThunk", async 
 
 export const updateUserStatusThunk = createAsyncThunk("adminSlice/updateUserStatusThunk", async ({ userId, statusData }, { rejectWithValue }) => {
     try {
-        const myResult = await axios.put("http://localhost:5500/updateUserStatus/" + userId, statusData)
+        const myResult = await axios.put("https://darequest-server.onrender.com/updateUserStatus/" + userId, statusData)
         return (myResult.data)
     }
     catch (error) {
@@ -43,7 +43,7 @@ export const updateUserStatusThunk = createAsyncThunk("adminSlice/updateUserStat
 
 export const getAllSubmissionsThunk = createAsyncThunk("adminSlice/getAllSubmissionsThunk", async (_, { rejectWithValue }) => {
     try {
-        const myResult = await axios.get("http://localhost:5500/allSubmissions")
+        const myResult = await axios.get("https://darequest-server.onrender.com/allSubmissions")
         return (myResult.data)
     }
     catch (error) {
@@ -53,7 +53,7 @@ export const getAllSubmissionsThunk = createAsyncThunk("adminSlice/getAllSubmiss
 
 export const getSubmissionThunk = createAsyncThunk("adminSlice/getSubmissionThunk", async (submissionId, { rejectWithValue }) => {
     try {
-        const myResult = await axios.get("http://localhost:5500/getSubmission/" + submissionId)
+        const myResult = await axios.get("https://darequest-server.onrender.com/getSubmission/" + submissionId)
         return (myResult.data)
     }
     catch (error) {
@@ -63,7 +63,7 @@ export const getSubmissionThunk = createAsyncThunk("adminSlice/getSubmissionThun
 
 export const approveThunk = createAsyncThunk("adminSlice/approveThunk", async ({ submissionId, adminEmail }, { rejectWithValue }) => {
     try {
-        const myResult = await axios.put("http://localhost:5500/approveSubmission/" + submissionId, { adminEmail: adminEmail })
+        const myResult = await axios.put("https://darequest-server.onrender.com/approveSubmission/" + submissionId, { adminEmail: adminEmail })
         return (myResult.data)
     }
     catch (error) {
@@ -73,7 +73,7 @@ export const approveThunk = createAsyncThunk("adminSlice/approveThunk", async ({
 
 export const rejectThunk = createAsyncThunk("adminSlice/rejectThunk", async ({ submissionId, adminEmail }, { rejectWithValue }) => {
     try {
-        const myResult = await axios.put("http://localhost:5500/rejectSubmission/" + submissionId, { adminEmail: adminEmail })
+        const myResult = await axios.put("https://darequest-server.onrender.com/rejectSubmission/" + submissionId, { adminEmail: adminEmail })
         return (myResult.data)
     }
     catch (error) {
