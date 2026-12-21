@@ -3,7 +3,7 @@ import axios from "axios"
 
 export const getQuestsThunk = createAsyncThunk("questSlice/getQuestsThunk", async (_, { rejectWithValue }) => {
     try {
-        const myResult = await axios.get("http://localhost:5500/allQuests")
+        const myResult = await axios.get("https://darequest-server.onrender.com/allQuests")
         return (myResult.data)
     }
     catch (error) {
@@ -13,7 +13,7 @@ export const getQuestsThunk = createAsyncThunk("questSlice/getQuestsThunk", asyn
 
 export const addQuestThunk = createAsyncThunk("questSlice/addQuestThunk", async (questData, { rejectWithValue }) => {
     try {
-        const myResult = await axios.post("http://localhost:5500/addQuest", questData)
+        const myResult = await axios.post("https://darequest-server.onrender.com/addQuest", questData)
         return (myResult.data)
     }
     catch (error) {
@@ -23,7 +23,7 @@ export const addQuestThunk = createAsyncThunk("questSlice/addQuestThunk", async 
 
 export const editQuestThunk = createAsyncThunk("questSlice/editQuestThunk", async ({ questId, questData }, { rejectWithValue }) => {
     try {
-        const myResult = await axios.put("http://localhost:5500/editQuest/" + questId, questData)
+        const myResult = await axios.put("https://darequest-server.onrender.com/editQuest/" + questId, questData)
         return (myResult.data)
     }
     catch (error) {
@@ -33,7 +33,7 @@ export const editQuestThunk = createAsyncThunk("questSlice/editQuestThunk", asyn
 
 export const deleteQuestThunk = createAsyncThunk("questSlice/deleteQuestThunk", async ({ questId, adminEmail }, { rejectWithValue }) => {
     try {
-        const myResult = await axios.delete("http://localhost:5500/deleteQuest/" + questId + "/" + adminEmail)
+        const myResult = await axios.delete("https://darequest-server.onrender.com/deleteQuest/" + questId + "/" + adminEmail)
         return (myResult.data)
     }
     catch (error) {
