@@ -24,11 +24,6 @@ DareQuestApp.listen(process.env.PORT, async () => {
     }
 })
 
-
-// =====================================================
-// BUSINESS LOGIC (calculations done on the server)
-// =====================================================
-
 // Distance in metres between two GPS points (Haversine formula)
 const getDistance = (lat1, lng1, lat2, lng2) => {
     const earthRadius = 6371000
@@ -73,11 +68,6 @@ const getNewStreak = (oldStreak, lastActiveDate) => {
 }
 
 const emailRegEx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
-
-// =====================================================
-// USERS
-// =====================================================
 
 // Register a new user
 DareQuestApp.post("/addUser", async (req, res) => {
@@ -326,11 +316,13 @@ DareQuestApp.put("/updateUserStatus/:id", async (req, res) => {
 })
 
 
-// =====================================================
-// QUESTS
-// =====================================================
+
 
 // All active quests
+DareQuestApp.get("/", (req, res) => {
+    res.redirect("/allQuests")
+})
+
 DareQuestApp.get("/allQuests", async (req, res) => {
     try {
         const myResult = await questModel.find({ isActive: true }).sort({ questId: 1 })
@@ -340,7 +332,6 @@ DareQuestApp.get("/allQuests", async (req, res) => {
         res.status(500).send({ message: "Server Error !" })
     }
 })
-
 
 // Server-side checks shared by add quest and edit quest
 const checkQuest = (quest) => {
