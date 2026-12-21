@@ -4,7 +4,7 @@ import axios from "axios"
 // Quests the player joined
 export const getJoinsThunk = createAsyncThunk("progressSlice/getJoinsThunk", async (email, { rejectWithValue }) => {
     try {
-        const myResult = await axios.get("http://localhost:5500/getJoins/" + email)
+        const myResult = await axios.get("https://darequest-server.onrender.com/getJoins/" + email)
         return (myResult.data)
     }
     catch (error) {
@@ -15,7 +15,7 @@ export const getJoinsThunk = createAsyncThunk("progressSlice/getJoinsThunk", asy
 // Proof the player submitted
 export const getSubmissionsThunk = createAsyncThunk("progressSlice/getSubmissionsThunk", async (email, { rejectWithValue }) => {
     try {
-        const myResult = await axios.get("http://localhost:5500/getSubmissions/" + email)
+        const myResult = await axios.get("https://darequest-server.onrender.com/getSubmissions/" + email)
         return (myResult.data)
     }
     catch (error) {
@@ -25,7 +25,7 @@ export const getSubmissionsThunk = createAsyncThunk("progressSlice/getSubmission
 
 export const joinQuestThunk = createAsyncThunk("progressSlice/joinQuestThunk", async (joinData, { rejectWithValue }) => {
     try {
-        const myResult = await axios.post("http://localhost:5500/joinQuest", joinData)
+        const myResult = await axios.post("https://darequest-server.onrender.com/joinQuest", joinData)
         return (myResult.data)
     }
     catch (error) {
@@ -36,7 +36,7 @@ export const joinQuestThunk = createAsyncThunk("progressSlice/joinQuestThunk", a
 // Sends the real GPS position - the server checks the 500m radius
 export const verifyLocationThunk = createAsyncThunk("progressSlice/verifyLocationThunk", async (locationData, { rejectWithValue }) => {
     try {
-        const myResult = await axios.put("http://localhost:5500/verifyLocation", locationData)
+        const myResult = await axios.put("https://darequest-server.onrender.com/verifyLocation", locationData)
         return (myResult.data)
     }
     catch (error) {
@@ -46,7 +46,7 @@ export const verifyLocationThunk = createAsyncThunk("progressSlice/verifyLocatio
 
 export const addSubmissionThunk = createAsyncThunk("progressSlice/addSubmissionThunk", async (proofData, { rejectWithValue }) => {
     try {
-        const myResult = await axios.post("http://localhost:5500/addSubmission", proofData)
+        const myResult = await axios.post("https://darequest-server.onrender.com/addSubmission", proofData)
         return (myResult.data)
     }
     catch (error) {
